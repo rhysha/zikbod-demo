@@ -31,7 +31,7 @@ def _generate_charge_id() -> str:
     return f"ch_{uuid.uuid4().hex[:16]}"
 
 
-def process_charge(customer_id: str, amount: int, currency: str = "usd") -> Charge:
+def process_charge(customer_id: str, amount: int, payment_method_type: str, currency: str = "usd") -> Charge:
     """Simulate processing a charge for a customer.
 
     `amount` must be an integer number of the smallest currency unit
@@ -44,6 +44,8 @@ def process_charge(customer_id: str, amount: int, currency: str = "usd") -> Char
         raise TypeError("amount must be an int (smallest currency unit, e.g. cents)")
     if amount <= 0:
         raise ValueError("amount must be positive")
+    if payment_method_type not in ("card", "bank_transfer", "wallet"):
+        raise ValueError("payment_method_type must be one of: card, bank_transfer, wallet")
 
     charge = Charge(
         id=_generate_charge_id(),
